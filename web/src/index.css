@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --color-rail: #1f1a3d;
+  --color-side: #2b2459;
+  --color-side-hover: #3a3270;
+  --color-brand: #4f46e5;
+}
+
+html, body, #root { height: 100%; }
+/* 주소창 · 키보드로 보이는 영역이 줄면 입력창이 따라 올라오게 (앱 WebView 포함) */
+@supports (height: 100dvh) {
+  #root { height: 100dvh; }
+}
+/* 두 번 탭 확대를 꺼서 버튼이 바로 반응하게 */
+a, button, [role="button"] { touch-action: manipulation; }
+/* 폰: 입력칸이 16px 보다 작으면 아이폰이 확대해 버린다. 탭 강조색·당겨서 튕기기 끄기 */
+@media (max-width: 767px) {
+  input, textarea, select, [contenteditable] { font-size: 16px !important; }
+}
+/* 아이폰 날짜 · 시간 칸은 제 너비를 고집해서 좁은 칸 밖으로 삐져나온다. 기본 모양을 끄고 칸 너비를 따르게 한다 */
+input:is([type='date'], [type='time'], [type='datetime-local'], [type='month']) { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; min-height: 2.25em; }
+input::-webkit-date-and-time-value { text-align: left; }
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+body { @apply bg-white text-slate-800 antialiased; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+.msg-text a { @apply text-indigo-600 hover:underline break-all; }
+/* 터치: 메시지 줄은 길게 누르면 동작 시트가 뜨지만, 링크는 시스템 메뉴(열기 · 복사)를 그대로 쓴다 */
+.msg-text a { -webkit-touch-callout: default; }
+.msg-text code { @apply bg-slate-100 text-rose-600 rounded px-1 py-0.5 text-[0.85em]; }
+.msg-text pre { @apply bg-slate-50 border border-slate-200 rounded-md p-2 my-1 text-[13px] overflow-x-auto whitespace-pre-wrap; }
+.msg-text pre code { @apply bg-transparent text-slate-800 p-0; }
+.msg-text blockquote { @apply border-l-4 border-slate-300 pl-2 text-slate-600; }
+.mention { @apply bg-indigo-50 text-indigo-700 rounded px-0.5 font-medium; }
+.mention-me { @apply bg-amber-100 text-amber-800; }
+.prose-minutes h1, .prose-minutes h2, .prose-minutes h3 { @apply font-semibold mt-4 mb-2; }
+.prose-minutes h2 { @apply text-lg; }
+.prose-minutes h3 { @apply text-base; }
+.prose-minutes ul { @apply list-disc pl-5 my-2; }
+.prose-minutes ol { @apply list-decimal pl-5 my-2; }
+.prose-minutes p { @apply my-2; }
+.prose-minutes table { @apply border-collapse my-2; }
+.prose-minutes td, .prose-minutes th { @apply border border-slate-200 px-2 py-1 text-sm; }
+
+/* 채널 캔버스 (마크다운) */
+.canvas-doc h1 { @apply text-2xl font-bold mt-2 mb-3; }
+.canvas-doc a { @apply text-indigo-600 underline; }
+.canvas-doc code { @apply bg-slate-100 rounded px-1 text-[13px]; }
+.canvas-doc pre { @apply bg-slate-900 text-slate-100 rounded-lg p-3 my-2 overflow-x-auto; }
+.canvas-doc pre code { @apply bg-transparent p-0; }
+.canvas-doc blockquote { @apply border-l-4 border-slate-300 pl-3 text-slate-600 my-2; }
+.canvas-doc hr { @apply my-4 border-slate-200; }
+.canvas-doc img { @apply max-w-full rounded; }

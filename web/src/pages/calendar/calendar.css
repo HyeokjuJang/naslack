@@ -1,0 +1,37 @@
+/* 캘린더 페이지 전용 FullCalendar(v7, breezy 테마) 보정 */
+.naslack-fc {
+  font-size: 13px !important;
+  height: 100%;
+}
+.naslack-fc .nc-declined,
+.naslack-fc .nc-declined * {
+  text-decoration: line-through;
+}
+.naslack-fc .nc-declined {
+  opacity: 0.55;
+}
+.naslack-fc .nc-pending {
+  opacity: 0.8;
+}
+.naslack-fc .nc-overlay {
+  opacity: 0.85;
+}
+.naslack-fc .nc-busy {
+  opacity: 0.7;
+}
+.naslack-fc .nc-readonly {
+  cursor: pointer;
+}
+/* 월 보기의 시간 일정(목록형)에 캘린더 색 점 표시 */
+.naslack-fc .nc-list-inner {
+  align-items: center;
+}
+.naslack-fc .nc-list-inner::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 9999px;
+  background: var(--fc-event-color);
+}

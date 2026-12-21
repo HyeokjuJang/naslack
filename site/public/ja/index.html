@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NASlack · 自社の Mac mini で動く Slack 代替</title>
+  <meta name="description" content="NASlack は Mac mini 1台を、チームのメッセンジャー・NAS・ビデオ会議に変え、写真・録音・動画・文書の中まで探せる検索を加えます。無料・ソース公開。データは自社のディスクに残ります。">
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d1c" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASlack">
+  <meta property="og:title" content="NASlack · 自社の Mac mini で動く Slack 代替">
+  <meta property="og:description" content="NASlack は Mac mini 1台を、チームのメッセンジャー・NAS・ビデオ会議に変え、写真・録音・動画・文書の中まで探せる検索を加えます。無料・ソース公開。データは自社のディスクに残ります。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://naslack.spade6.dev/ja/">
+  <link rel="canonical" href="https://naslack.spade6.dev/ja/">
+  <link rel="alternate" hreflang="ko" href="https://naslack.spade6.dev/">
+  <link rel="alternate" hreflang="en" href="https://naslack.spade6.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://naslack.spade6.dev/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://naslack.spade6.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://naslack.spade6.dev/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/ja/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+      <nav class="nav-main" aria-label="メインメニュー"><a href="/ja/#features">機能</a><a href="/ja/#search">検索</a><a href="/ja/pricing/">料金</a><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">インストール</a><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></nav>
+      <div class="header-actions">
+        <details class="pop lang" data-pop>
+          <summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg><span class="lang-name">日本語</span></summary>
+          <ul class="pop-panel"><li><a href="/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a></li><li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">はじめる</a>
+        <details class="pop menu" data-pop>
+          <summary aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="pop-panel menu-panel">
+            <ul class="pop-list"><li><a href="/ja/#features">機能</a></li><li><a href="/ja/#search">検索</a></li><li><a href="/ja/pricing/">料金</a></li><li><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">インストール</a></li><li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></li></ul>
+            <a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">はじめる</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero center">
+      <div class="wrap">
+        <a class="pill" href="/ja/pricing/"><b>NEW</b>iPhone・Android 公式アプリ通知 →</a>
+        <h1>NAS + Slack + 賢い検索。<br>Mac mini 1台で。</h1>
+        <p class="sub">チャット、ファイルドライブ(NAS)、ビデオ会議をオフィスの Mac mini 1台に。検索はメッセージだけでなく、PDF・PowerPoint・写真の中の文字・動画・会議での発言まで見つけます。</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">はじめる</a></li>
+          <li><a class="btn btn-line" href="/ja/pricing/">料金を見る</a></li>
+        </ul>
+        <p class="hero-note"><span>人数無制限で無料</span><span>ユーザー課金なし</span><span>GitHub でソース公開</span></p>
+
+        <figure class="hero-video">
+          <video poster="/media/poster-en.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="1分でわかる NASlack">
+            <source src="/media/naslack-en.webm" type="video/webm">
+            <source src="/media/naslack-en.mp4" type="video/mp4">
+          </video>
+          <figcaption>遅い動画・見つからない検索・時間のかかるダウンロード → NAS・すぐ再生・ファイルの中まで検索・会議の文字起こし</figcaption>
+        </figure>
+
+        <ul class="strip"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg>メッセンジャー</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg>ドライブ・NAS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>ビデオ会議</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>動画ストリーミング</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>マルチモーダル検索</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>カレンダー・プロジェクト</li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="inside-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">ファイルの中まで</p>
+          <h2 id="inside-h">検索ボックスひとつで、ファイルの中まで。</h2>
+          <p class="lead">「予算会議が金曜に変わったのはいつ」と入力すると、ホワイトボードの写真、スライド、PDF、動画の場面、会議での発言がまとめて見つかります。</p>
+        </div>
+        <div class="inside">
+          <figure class="wb wb-en">
+            <div class="wb-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>予算会議 金曜に変更</span></div>
+            <div class="wb-img"><img src="/media/whiteboard-en.webp" width="1400" height="1050" loading="lazy" alt="第3四半期のリリース計画が書かれたオフィスのホワイトボードの写真。「予算会議 → 金曜10時」の行が検索結果として強調されている。"><span class="wb-box" aria-hidden="true"></span></div>
+            <figcaption>写真の中の文字を認識 → 「Budget mtg → Fri 10am」(予算会議 → 金曜 10時)</figcaption>
+          </figure>
+          <ul class="inside-list">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 12h9"/></svg></span><span><span class="tag">PowerPoint・スライド 4</span><b>q3-plan.pptx</b><span class="q">「予算レビュー会議:金曜 10時」</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg></span><span><span class="tag">PDF・3ページ</span><b>budget-2027.pdf</b><span class="q">「レビュー会議を金曜に変更」</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg></span><span><span class="tag">動画・03:15</span><b>site-visit.mp4</b><span class="q">その発言の場面から再生</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span><span class="tag">会議の録画・12:41</span><b>週次ミーティング</b><span class="q">ジウ:「予算会議は金曜10時に」</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">なぜ Slack ではないのか</p>
+          <h2 id="why-h">クラウドのチャットは、他人のサーバーのために作られています。</h2>
+          <p class="lead">NASlack はオフィスにある1台のために作りました。だからできることが変わります。</p>
+        </div>
+        <div class="compare">
+        <div class="cmp">
+          <h3>動画</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>大きな動画は遠くのクラウドからダウンロードやバッファリングを待つことになります。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>アップロードした動画を Mac のハードウェアエンコーダーがマルチビットレートの HLS に変換。社内ネットワークですぐ再生できます。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>ファイル</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>大きなファイルはインターネット経由でダウンロードするので時間がかかります。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>ファイルはオフィスの NAS にあり、社内 LAN の速度ですぐ開けます。Mac や Windows から SMB で直接開くこともできます。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>検索</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>メッセージに書かれた単語しか探せません。録音で話したこと、ホワイトボード写真の文字、動画の場面は見つかりません。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>メッセージ・写真・スキャン・録音・動画・PDF・Office・HWP ファイルの中を意味で検索。結果からそのページ、その瞬間へ移動します。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>会議</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>会議は別のアプリで行い、録画はあちこちに散らばります。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>ビデオ会議も NASlack で。録画と話者別の文字起こしが保存され、発言をそのまま検索できます。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>履歴と費用</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>無料プランでは古い履歴が見えなくなります。有料プランは人数分を毎月払い続けます。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>すべての機能が人数無制限で無料。最初からすべての履歴を検索できます。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>データの置き場所</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>一般的なクラウドチャット</div><p>他社のサーバー上にあり、容量も借り物です。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>自社のディスクにあります。同じ Mac mini がオフィスの NAS になり、RAID や S3 互換 API も使えます。</p></div>
+        </div>
+        </div>
+        <p class="footnote">比較は一般的なクラウド型チームチャットのプランによくある制約を説明したものです。Slack は各権利者の商標であり、NASlack とは関係ありません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="search" aria-labelledby="search-h">
+      <div class="wrap split2">
+        <div>
+          <p class="eyebrow">検索</p>
+          <h2 id="search-h">ファイルの中まで見る検索。</h2>
+          <p class="lead">「第3四半期の計画を書いたホワイトボードの写真」「引っ越しの話はいつした？」のように聞いてください。NASlack は文字を読み、画像を見て、音声を聞きます。すべて Mac mini の中で。</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>単語ではなく意味で.</b> <b>EmbeddingGemma 2</b> のベクトル検索と <b>SQLite FTS5 trigram</b> のキーワード検索を組み合わせます。2文字の日本語や韓国語の単語も拾えます。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>写真とスキャン.</b> 画像埋め込みと <b>macOS Vision</b> の文字認識で、レシート・スクリーンショット・ホワイトボード・スキャン PDF を読みます。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>録音と会議.</b> <b>whisper.cpp</b> がタイムスタンプ付きの文字起こしを作成。話した内容で検索し、その秒へジャンプします。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>動画.</b> キーフレームと音声を索引するので、結果を開くと該当シーンから再生します。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>権限はそのまま.</b> 自分が開けるチャンネル・ドライブ・会議・プロジェクトの結果だけが表示されます。</span></li>
+          </ul>
+          <ul class="chips"><li>in:#チャンネル</li><li>from:@人</li><li>has:image</li><li>before:</li><li>after:</li><li>画像で検索</li><li>AI 回答 (RAG)</li></ul>
+        </div>
+        <div class="pipeline" role="img" aria-label="Mac mini 上の Ollama: EmbeddingGemma 2 があらゆる断片をベクトルに変換。Mac mini の外には何も出ません。">
+          <ul class="pipe-row" aria-hidden="true"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg>文書</b>PDF・Word・PowerPoint・Excel・HWP</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>画像</b>HEIC/JPEG + Vision 文字認識</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>音声</b>whisper.cpp 文字起こし</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>動画</b>キーフレーム + 音声</li></ul>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-core" aria-hidden="true">
+            <b>Mac mini 上の Ollama</b>EmbeddingGemma 2 があらゆる断片をベクトルに変換。Mac mini の外には何も出ません。
+            <div class="two"><span>sqlite-vec<small>ベクトル KNN</small></span><span>FTS5 trigram<small>キーワード</small></span></div>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-out" aria-hidden="true"><b>検索ボックスひとつ</b> → 該当ページ・スライド・時刻まで順に表示。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features" aria-labelledby="features-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">1台にすべて</p>
+          <h2 id="features-h">いくつものサブスクを、Mac mini 1台に。</h2>
+          <p class="lead">ログインも、検索も、ディスクもひとつ。</p>
+        </div>
+        <ul class="features">
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3>メッセンジャー</h3><p>チャンネル・スレッド・DM・メンション・リアクション・ピン留め・保存。Slack 風の検索条件もそのまま使えます。</p><ul><li>スレッド</li><li>DM</li><li>リアクション</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg></span><h3>ドライブ・NAS</h3><p>個人・チームドライブ、共有リンク、ゴミ箱。SMB で直接置いたファイルも自動で索引します。</p><ul><li>SMB</li><li>S3 API</li><li>RAID</li><li>SMART</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><h3>ビデオ会議</h3><p>Mac mini が会議サーバーに。画面録画・音声録音・議事録のみから選んで保存し、話者別の文字起こしを作ります。</p><ul><li>ゲストリンク</li><li>文字起こし</li><li>議事録</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><h3>すぐ再生できる動画</h3><p>ハードウェアエンコードしたマルチビットレート HLS。全部のダウンロードを待つ必要はありません。</p><ul><li>VideoToolbox</li><li>HLS</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>カレンダー・プロジェクト・勤怠</h3><p>ICS と Google カレンダーの双方向連携、カンバン、出退勤と休暇申請・承認。</p><ul><li>ICS</li><li>Google カレンダー</li><li>カンバン</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><h3>Slack から移行</h3><p>Slack のエクスポート ZIP からユーザー・チャンネル・DM・スレッド・リアクション・添付を取り込み。招待リンクでアカウントを引き継ぎます。</p><ul><li>エクスポート ZIP</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M1.5 18h15"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg></span><h3>どこでもアプリで</h3><p>インストール型 Web アプリ（PWA）なら、どのスマホ・PC でも無料の Web プッシュ。iOS・Android・デスクトップアプリもあります。</p><ul><li>PWA</li><li>iOS</li><li>Android</li><li>macOS</li><li>Windows</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg></span><h3>社外からも</h3><p>社内のみ・ポート転送・Cloudflare Tunnel・Tailscale から選ぶと、管理画面が何をどこに設定するか案内します。</p><ul><li>Tailscale</li><li>Cloudflare Tunnel</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z"/></svg></span><h3>AI は任意</h3><p>議事録の要約と AI 回答は、管理者が有効にした場合のみ外部 LLM を使います。検索そのものはローカルで動きます。</p><ul><li>RAG</li><li>ローカル優先</li></ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">仕組み</p>
+          <h2 id="how-h">Mac mini 1台に、みんながつながる。</h2>
+          <p class="lead">登録する中央サービスはありません。各社の Mac mini がサーバーです。</p>
+        </div>
+        <div class="diagram">
+          <div class="zone">
+            <p class="zone-title">オフィス内</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>デスクトップ</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>ノート PC</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>スマホ</li></ul>
+          </div>
+          <div class="link"><span>社内ネットワーク</span><small>高速な LAN、クラウドを経由しない</small></div>
+          <div class="server">
+            <div class="box" aria-hidden="true"><i></i></div>
+            <b>Mac mini</b>
+            <small>NASlack サーバー</small>
+            <ul><li>メッセージ</li><li>ファイル</li><li>会議</li><li>検索</li></ul>
+            <div class="disks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="link dashed"><span>任意</span><small>Tailscale · Cloudflare Tunnel · ポート転送</small></div>
+          <div class="zone">
+            <p class="zone-title">社外</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>スマホ</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>ノート PC</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg>ゲスト</li></ul>
+          </div>
+        </div>
+        <ol class="steps3">
+          <li><h3>インストール</h3><p>Mac mini で <code>scripts/setup-mac.sh</code> を実行。ffmpeg・Ollama・whisper.cpp とモデルをまとめて入れます。</p></li>
+          <li><h3>アクセス</h3><p><code>pnpm start</code> のあと、ブラウザで Mac mini を開きます。初回アクセスで会社と管理者アカウントを作成します。</p></li>
+          <li><h3>招待</h3><p>招待リンクを送れば完了。ブラウザ、インストール型 Web アプリ、NASlack アプリから参加できます。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="privacy" aria-labelledby="privacy-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">プライバシー</p>
+          <h2 id="privacy-h">データは社内に残ります。</h2>
+        </div>
+        <ul class="trio">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16h.01M11 16h5"/></svg><h3>自社のディスクに保存</h3><p>メッセージ・ファイル・録画・議事録は Mac mini に保存されます。ディスクと RAID も管理画面で扱えます。</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>検索も Mac mini で</h3><p>埋め込みと文字起こしは Mac mini の中で動きます。議事録に外部 AI を使うかは管理者が決めます。</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>暗号化されたアプリ通知</h3><p>公式アプリ通知はデバイスごとの鍵でエンドツーエンド暗号化。中継サーバーは暗号文を転送するだけで、内容・トークン・ログを保存しません。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="source" aria-labelledby="source-h">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <p class="eyebrow">ソース公開</p>
+            <h2 id="source-h">無料で使えて、コードも読める。</h2>
+            <p>ソースコード全体を GitHub で <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> ライセンスで公開しています。社内業務での利用も無料。有料なのは公式アプリ通知だけです。</p>
+            <ul class="actions">
+              <li><a class="btn btn-accent" href="https://github.com/HyeokjuJang/naslack" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub で見る</a></li>
+              <li><a class="btn btn-ghost" href="/ja/pricing/">料金</a></li>
+            </ul>
+          </div>
+          <div class="license-card">
+            <ul>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>社内利用を含めて無料で使える</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>改変して、サーバーを好きなだけセルフホスト</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>インストール型の Web アプリでプッシュも無料</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>NASlack やその改変版を販売したり、競合する製品・サービスとして提供すること</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="use" aria-labelledby="use-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="use-h">すでに社内で NASlack を使っていますか？</h2>
+        </div>
+        <div class="split">
+          <div class="panel"><h3>会社のサーバーアドレスを入力</h3><p>アプリを開き、管理者から受け取ったサーバーアドレスを入力して <strong lang="ko">연결</strong>（接続）をタップします。アカウントは会社の管理者が作成します。</p></div>
+          <div class="panel"><h3>まずはデモで</h3><p>アプリ最初の画面の <strong lang="ko">데모 둘러보기</strong>（デモを見る）をタップ。端末内のサンプルデータだけで動き、どのサーバーにも接続しません。</p></div>
+        </div>
+        <div class="hide-from-app">
+          <h3 id="apps" class="apps-h">アプリを入手</h3>
+          <!-- Store badges: no links before release. Replace each <li class="badge"> with <a class="badge" href="…"> when the apps ship. -->
+          <ul class="badges">
+            <li class="badge"><b>App Store</b><small>iPhone · iPad · 準備中</small></li>
+            <li class="badge"><b>Google Play</b><small>Android · 準備中</small></li>
+            <li class="badge"><b>macOS</b><small>準備中</small></li>
+            <li class="badge"><b>Windows</b><small>準備中</small></li>
+          </ul>
+          <p class="muted small">アプリの公開前でも、ブラウザで会社のサーバーアドレスを開けばそのまま使えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="faq">
+          <h2 id="faq-h" class="center">よくある質問</h2>
+          <details class="qa"><summary>本当に無料ですか？</summary><div><p>はい。すべての機能を人数無制限で無料で使えます。有料オプションは公式アプリ通知だけです。公式 iPhone・Android アプリへ私たちの中継サーバー経由で届ける通知で、Web・PWA プッシュは無料です。</p></div></details>
+          <details class="qa"><summary>どんな機材が必要ですか？</summary><div><p>オフィスで常時起動しておく Mac mini 1台と Homebrew。有線接続をおすすめします。容量が必要なら外付けディスクを足して RAID を組めます。</p></div></details>
+          <details class="qa"><summary>Slack から移行できますか？</summary><div><p>はい。Slack のエクスポート ZIP をアップロードすると、ユーザー・チャンネル・DM・スレッド・リアクション・添付を取り込みます。招待リンクで各自がアカウントを引き継ぎます。</p></div></details>
+          <details class="qa"><summary>検索のためにファイルを外部 AI に送りますか？</summary><div><p>いいえ。埋め込み（Ollama の EmbeddingGemma 2）、文字認識（macOS Vision）、文字起こし（whisper.cpp）はすべて Mac mini で動きます。外部 LLM は議事録や AI 回答のみ、管理者が有効にした場合だけ使います。</p></div></details>
+          <details class="qa"><summary>社外からも使えますか？</summary><div><p>はい。社内のみ・ポート転送・Cloudflare Tunnel・Tailscale から選べます。スマホでは端末が信頼する HTTPS 証明書が必要で、Tailscale なら無料で取得できます。</p></div></details>
+          <details class="qa"><summary>オープンソースですか？</summary><div><p>ソース公開（source-available）です。PolyForm Shield 1.0.0 でコードを公開しており、業務利用を含めて無料で使用・改変・セルフホストできます。販売や競合サービスとしての提供は認められていません。</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta alt section" aria-labelledby="cta-h">
+      <div class="wrap">
+        <h2 id="cta-h">チームの会話を、自分たちのオフィスへ。</h2>
+        <p>午後に Mac mini をセットアップすれば、終業前にはチームで会話を始められます。</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">GitHub ではじめる</a></li>
+          <li><a class="btn btn-line" href="/ja/pricing/">料金を見る</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="/ja/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+          <p>Mac mini 1台で動く、セルフホスト型の Slack 代替。メッセンジャー、NAS、ビデオ会議、ちゃんと見つかる検索。</p>
+        </div>
+        <div class="foot-col">
+          <h2>製品</h2>
+          <ul>
+            <li><a href="/ja/#features">機能</a></li>
+            <li><a href="/ja/#search">検索</a></li>
+            <li><a href="/ja/pricing/">料金</a></li>
+            <li><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">インストールガイド</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>リソース</h2>
+          <ul>
+            <li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub のソースコード</a></li>
+            <li><a href="https://github.com/HyeokjuJang/naslack/issues" rel="noopener">不具合・要望を報告</a></li>
+            <li><a href="/support/" hreflang="ko">サポート</a> <span class="muted">（韓国語）</span></li>
+            <li><a href="/privacy/" hreflang="ko">プライバシーポリシー</a> <span class="muted">（韓国語）</span></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>言語</h2>
+          <ul>
+            <li><a href="/" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 NASlack</p>
+        <p><a href="https://github.com/HyeokjuJang/naslack/blob/main/LICENSE" rel="noopener">PolyForm Shield 1.0.0 でソース公開</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

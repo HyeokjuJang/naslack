@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NASlack · 装在自家 Mac mini 上的 Slack 替代品</title>
+  <meta name="description" content="NASlack 把一台 Mac mini 变成团队的即时通讯、NAS 和视频会议，并加上能搜到照片、录音、视频和文档内部内容的搜索。免费、源代码公开，数据留在你自己的硬盘上。">
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d1c" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASlack">
+  <meta property="og:title" content="NASlack · 装在自家 Mac mini 上的 Slack 替代品">
+  <meta property="og:description" content="NASlack 把一台 Mac mini 变成团队的即时通讯、NAS 和视频会议，并加上能搜到照片、录音、视频和文档内部内容的搜索。免费、源代码公开，数据留在你自己的硬盘上。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://naslack.spade6.dev/zh/">
+  <link rel="canonical" href="https://naslack.spade6.dev/zh/">
+  <link rel="alternate" hreflang="ko" href="https://naslack.spade6.dev/">
+  <link rel="alternate" hreflang="en" href="https://naslack.spade6.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://naslack.spade6.dev/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://naslack.spade6.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://naslack.spade6.dev/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/zh/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+      <nav class="nav-main" aria-label="主菜单"><a href="/zh/#features">功能</a><a href="/zh/#search">搜索</a><a href="/zh/pricing/">价格</a><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">安装</a><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></nav>
+      <div class="header-actions">
+        <details class="pop lang" data-pop>
+          <summary aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg><span class="lang-name">简体中文</span></summary>
+          <ul class="pop-panel"><li><a href="/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">开始使用</a>
+        <details class="pop menu" data-pop>
+          <summary aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="pop-panel menu-panel">
+            <ul class="pop-list"><li><a href="/zh/#features">功能</a></li><li><a href="/zh/#search">搜索</a></li><li><a href="/zh/pricing/">价格</a></li><li><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">安装</a></li><li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></li></ul>
+            <a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">开始使用</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero center">
+      <div class="wrap">
+        <a class="pill" href="/zh/pricing/"><b>NEW</b>iPhone · Android 官方应用推送 →</a>
+        <h1>NAS + Slack + 智能搜索。<br>一台 Mac mini 就够。</h1>
+        <p class="sub">团队聊天、文件盘（NAS）和视频会议，都在办公室的一台 Mac mini 上。搜索不止消息：PDF、幻灯片、照片里的文字、视频，以及会议里说过的每句话。</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">开始使用</a></li>
+          <li><a class="btn btn-line" href="/zh/pricing/">查看价格</a></li>
+        </ul>
+        <p class="hero-note"><span>不限人数，免费</span><span>不按人头收费</span><span>源代码在 GitHub</span></p>
+
+        <figure class="hero-video">
+          <video poster="/media/poster-en.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="一分钟了解 NASlack">
+            <source src="/media/naslack-en.webm" type="video/webm">
+            <source src="/media/naslack-en.mp4" type="video/mp4">
+          </video>
+          <figcaption>视频卡顿 · 搜不到 · 下载太慢 → NAS · 即点即播 · 搜到文件里面 · 会议转写</figcaption>
+        </figure>
+
+        <ul class="strip"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg>即时通讯</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg>网盘 · NAS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>视频会议</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>视频串流</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>多模态搜索</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>日历 · 项目</li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="inside-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">搜到文件里面</p>
+          <h2 id="inside-h">一个搜索框，搜到文件里面。</h2>
+          <p class="lead">输入“预算会议什么时候改到周五”，白板照片、幻灯片、PDF、视频画面和会议里说过的那句话会一起出来。</p>
+        </div>
+        <div class="inside">
+          <figure class="wb wb-en">
+            <div class="wb-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>预算会议 改到周五</span></div>
+            <div class="wb-img"><img src="/media/whiteboard-en.webp" width="1400" height="1050" loading="lazy" alt="写着第三季度发布计划的办公室白板照片。“预算会议 → 周五 10 点”这一行作为搜索结果被高亮。"><span class="wb-box" aria-hidden="true"></span></div>
+            <figcaption>识别照片里的文字 → “Budget mtg → Fri 10am”（预算会议 → 周五 10 点）</figcaption>
+          </figure>
+          <ul class="inside-list">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 12h9"/></svg></span><span><span class="tag">PowerPoint · 第 4 页</span><b>q3-plan.pptx</b><span class="q">“预算评审会：周五上午 10 点”</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg></span><span><span class="tag">PDF · 第 3 页</span><b>budget-2027.pdf</b><span class="q">“评审会改到周五”</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg></span><span><span class="tag">视频 · 03:15</span><b>site-visit.mp4</b><span class="q">从说这句话的画面开始播放</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span><span class="tag">会议录像 · 12:41</span><b>周例会</b><span class="q">Jiwoo：“预算会议定在周五 10 点”</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">为什么不用 Slack</p>
+          <h2 id="why-h">云端聊天工具是为别人的服务器设计的。</h2>
+          <p class="lead">NASlack 是为你办公室里的那台机器设计的。能做的事因此不同。</p>
+        </div>
+        <div class="compare">
+        <div class="cmp">
+          <h3>视频</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>大视频要从遥远的云端下载或等待缓冲，大家只能干等。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>上传的视频由 Mac 的硬件编码器转成多码率 HLS，在办公室网络里即点即播。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>文件</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>大文件要经过互联网下载，得等好一阵。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>文件就在办公室的 NAS 上，按局域网速度直接打开。Mac 和 Windows 也能通过 SMB 直接打开同一个文件夹。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>搜索</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>只能匹配消息里打出来的字。录音里说的话、白板照片上的字、视频里出现的画面都搜不到。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>按语义搜索消息、照片、扫描件、录音、视频、PDF、Office 和 HWP 文件的内部内容，点开结果直接跳到对应页面或时刻。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>会议</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>会议在另一个应用里开，录像散落各处。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>视频会议也在 NASlack 里开。录像和按发言人区分的转写都会保存，说过的话都能搜到。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>历史与费用</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>免费版会隐藏较早的历史记录，付费版按人头每月收费。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>所有功能不限人数免费，全部历史都能搜索。</p></div>
+        </div>
+        <div class="cmp">
+          <h3>数据存放位置</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>常见的云端聊天工具</div><p>在别人的服务器上，存储空间也是租来的。</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>在你自己的硬盘上。同一台 Mac mini 还是办公室 NAS，支持 RAID 和 S3 兼容 API。</p></div>
+        </div>
+        </div>
+        <p class="footnote">对比描述的是云端团队聊天服务常见的方案限制。Slack 是其所有者的商标，NASlack 与其无关。</p>
+      </div>
+    </section>
+
+    <section class="section" id="search" aria-labelledby="search-h">
+      <div class="wrap split2">
+        <div>
+          <p class="eyebrow">搜索</p>
+          <h2 id="search-h">连文件内部都能搜到。</h2>
+          <p class="lead">直接问“写着第三季度计划的白板照片”“我们什么时候聊过搬家”。NASlack 会读文字、看图片、听录音——全部在 Mac mini 本地完成。</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>按语义，而不只是关键词.</b> <b>EmbeddingGemma 2</b> 向量搜索加上 <b>SQLite FTS5 trigram</b> 关键词搜索，两个字的中文、韩文词也能命中。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>照片与扫描件.</b> 图像向量加上 <b>macOS Vision</b> 文字识别，能读懂小票、截图、白板和扫描 PDF。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>录音与会议.</b> <b>whisper.cpp</b> 生成带时间戳的转写稿。搜索说过的话，直接跳到那一秒。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>视频.</b> 关键帧和音频都会建立索引，点开结果就从匹配的画面开始播放。</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>尊重权限.</b> 只显示你有权打开的频道、网盘、会议和项目中的结果。</span></li>
+          </ul>
+          <ul class="chips"><li>in:#频道</li><li>from:@成员</li><li>has:image</li><li>before:</li><li>after:</li><li>以图搜图</li><li>AI 回答 (RAG)</li></ul>
+        </div>
+        <div class="pipeline" role="img" aria-label="Mac mini 上的 Ollama: EmbeddingGemma 2 把每个片段转成向量，数据不会离开这台机器。">
+          <ul class="pipe-row" aria-hidden="true"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg>文档</b>PDF · Word · PowerPoint · Excel · HWP</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>图片</b>HEIC/JPEG + Vision 文字识别</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>音频</b>whisper.cpp 转写</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>视频</b>关键帧 + 音频</li></ul>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-core" aria-hidden="true">
+            <b>Mac mini 上的 Ollama</b>EmbeddingGemma 2 把每个片段转成向量，数据不会离开这台机器。
+            <div class="two"><span>sqlite-vec<small>向量 KNN</small></span><span>FTS5 trigram<small>关键词</small></span></div>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-out" aria-hidden="true"><b>一个搜索框</b> → 按相关度排列，精确到页码、幻灯片或时间点。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features" aria-labelledby="features-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">一台全搞定</p>
+          <h2 id="features-h">用一台 Mac mini 取代一堆订阅。</h2>
+          <p class="lead">一个登录、一个搜索、一块硬盘。</p>
+        </div>
+        <ul class="features">
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3>即时通讯</h3><p>频道、话题、私信、提及、表情回应、置顶和收藏。Slack 风格的搜索条件也照样能用。</p><ul><li>话题</li><li>私信</li><li>表情回应</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg></span><h3>网盘 · NAS</h3><p>个人和团队网盘、分享链接、回收站。通过 SMB 直接放入的文件也会自动建立索引。</p><ul><li>SMB</li><li>S3 API</li><li>RAID</li><li>SMART</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><h3>视频会议</h3><p>Mac mini 就是会议服务器。可选择录屏、录音或只保存纪要，并生成按发言人区分的转写稿。</p><ul><li>访客链接</li><li>转写</li><li>会议纪要</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><h3>即点即播的视频</h3><p>硬件编码的多码率 HLS，不用等整个文件下载完。</p><ul><li>VideoToolbox</li><li>HLS</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>日历 · 项目 · 考勤</h3><p>支持 ICS 和 Google 日历双向同步、看板，以及打卡和请假审批。</p><ul><li>ICS</li><li>Google 日历</li><li>看板</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><h3>从 Slack 迁移</h3><p>从 Slack 导出的 ZIP 导入用户、频道、私信、话题、表情回应和附件，通过邀请链接把账号交给本人。</p><ul><li>导出 ZIP</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M1.5 18h15"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg></span><h3>随处可用的应用</h3><p>可安装的网页应用（PWA）在任何手机和电脑上都能收到免费的网页推送。另有 iOS、Android 和桌面应用。</p><ul><li>PWA</li><li>iOS</li><li>Android</li><li>macOS</li><li>Windows</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg></span><h3>在外也能用</h3><p>在仅限办公室、端口转发、Cloudflare Tunnel、Tailscale 中选择一种，管理页面会告诉你该在哪里填什么。</p><ul><li>Tailscale</li><li>Cloudflare Tunnel</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z"/></svg></span><h3>AI 可选</h3><p>会议纪要和 AI 回答只有在管理员开启时才会使用外部大模型，搜索本身在本地运行。</p><ul><li>RAG</li><li>本地优先</li></ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">工作原理</p>
+          <h2 id="how-h">一台 Mac mini，大家都连到它。</h2>
+          <p class="lead">没有需要注册的中央服务。每家公司自己的 Mac mini 就是服务器。</p>
+        </div>
+        <div class="diagram">
+          <div class="zone">
+            <p class="zone-title">办公室内</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>台式机</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>笔记本</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>手机</li></ul>
+          </div>
+          <div class="link"><span>办公室网络</span><small>高速局域网，不绕道云端</small></div>
+          <div class="server">
+            <div class="box" aria-hidden="true"><i></i></div>
+            <b>Mac mini</b>
+            <small>NASlack 服务器</small>
+            <ul><li>消息</li><li>文件</li><li>会议</li><li>搜索</li></ul>
+            <div class="disks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="link dashed"><span>可选</span><small>Tailscale · Cloudflare Tunnel · 端口转发</small></div>
+          <div class="zone">
+            <p class="zone-title">在外</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>手机</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>笔记本</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg>访客</li></ul>
+          </div>
+        </div>
+        <ol class="steps3">
+          <li><h3>安装</h3><p>在 Mac mini 上运行 <code>scripts/setup-mac.sh</code>，自动安装 ffmpeg、Ollama、whisper.cpp 和模型。</p></li>
+          <li><h3>打开</h3><p>运行 <code>pnpm start</code>，用浏览器打开 Mac mini 的地址。首次访问时创建公司和管理员账号。</p></li>
+          <li><h3>邀请</h3><p>发出邀请链接即可。成员可以通过浏览器、可安装网页应用或 NASlack 应用加入。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="privacy" aria-labelledby="privacy-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">隐私</p>
+          <h2 id="privacy-h">数据留在公司里。</h2>
+        </div>
+        <ul class="trio">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16h.01M11 16h5"/></svg><h3>存在你自己的硬盘上</h3><p>消息、文件、录像和会议纪要都保存在 Mac mini 上。硬盘和 RAID 也在管理页面里管理。</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>搜索也在本地运行</h3><p>向量化和语音转写都在 Mac mini 内完成。是否用外部 AI 生成会议纪要由管理员决定。</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>加密的应用推送</h3><p>官方应用推送使用每台设备独立的密钥端到端加密。中继服务器只转发密文，不保存内容、令牌或日志。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="source" aria-labelledby="source-h">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <p class="eyebrow">源代码公开</p>
+            <h2 id="source-h">免费使用，代码看得见。</h2>
+            <p>完整源代码以 <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> 许可证在 GitHub 上公开。包括公司内部使用在内都免费，唯一收费的是官方应用推送。</p>
+            <ul class="actions">
+              <li><a class="btn btn-accent" href="https://github.com/HyeokjuJang/naslack" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>在 GitHub 上查看</a></li>
+              <li><a class="btn btn-ghost" href="/zh/pricing/">价格</a></li>
+            </ul>
+          </div>
+          <div class="license-card">
+            <ul>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>免费使用，包括在公司内部使用</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>可以修改，并自行托管任意多台服务器</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>使用可安装的网页应用，推送也免费</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>出售 NASlack 或其修改版，或将其作为竞争产品或服务提供</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="use" aria-labelledby="use-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="use-h">公司已经在用 NASlack 了？</h2>
+        </div>
+        <div class="split">
+          <div class="panel"><h3>输入公司的服务器地址</h3><p>打开应用，输入管理员给你的服务器地址，然后点 <strong lang="ko">연결</strong>（连接）。账号由公司管理员创建。</p></div>
+          <div class="panel"><h3>先看看？试试演示</h3><p>在应用首屏点 <strong lang="ko">데모 둘러보기</strong>（浏览演示）。它只用设备上的示例数据运行，不连接任何服务器。</p></div>
+        </div>
+        <div class="hide-from-app">
+          <h3 id="apps" class="apps-h">获取应用</h3>
+          <!-- Store badges: no links before release. Replace each <li class="badge"> with <a class="badge" href="…"> when the apps ship. -->
+          <ul class="badges">
+            <li class="badge"><b>App Store</b><small>iPhone · iPad · 即将推出</small></li>
+            <li class="badge"><b>Google Play</b><small>Android · 即将推出</small></li>
+            <li class="badge"><b>macOS</b><small>即将推出</small></li>
+            <li class="badge"><b>Windows</b><small>即将推出</small></li>
+          </ul>
+          <p class="muted small">应用上架之前，也可以直接在浏览器里打开公司的服务器地址使用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="faq">
+          <h2 id="faq-h" class="center">常见问题</h2>
+          <details class="qa"><summary>真的免费吗？</summary><div><p>是的。所有功能不限人数免费使用。唯一的付费选项是官方应用推送——通过我们的中继服务器发送到官方 iPhone 和 Android 应用的通知。网页和 PWA 推送是免费的。</p></div></details>
+          <details class="qa"><summary>需要什么硬件？</summary><div><p>一台在办公室常开的 Mac mini 和 Homebrew。建议使用有线网络。需要更多空间时可以接外置硬盘组 RAID。</p></div></details>
+          <details class="qa"><summary>能从 Slack 迁移过来吗？</summary><div><p>可以。上传 Slack 导出的 ZIP，即可导入用户、频道、私信、话题、表情回应和附件，并通过邀请链接把账号交给本人。</p></div></details>
+          <details class="qa"><summary>搜索会把文件发给外部 AI 吗？</summary><div><p>不会。向量化（Ollama 上的 EmbeddingGemma 2）、文字识别（macOS Vision）和语音转写（whisper.cpp）都在 Mac mini 上运行。外部大模型只用于会议纪要或 AI 回答，并且只有管理员开启时才会使用。</p></div></details>
+          <details class="qa"><summary>在办公室外也能用吗？</summary><div><p>可以。可选仅限办公室、端口转发、Cloudflare Tunnel 或 Tailscale。手机需要设备信任的 HTTPS 证书，用 Tailscale 可以免费获得。</p></div></details>
+          <details class="qa"><summary>是开源软件吗？</summary><div><p>它是源代码公开（source-available）的。代码以 PolyForm Shield 1.0.0 公开，包括商业用途在内都可以免费使用、修改和自行托管，但不允许出售或作为竞争服务提供。</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta alt section" aria-labelledby="cta-h">
+      <div class="wrap">
+        <h2 id="cta-h">把团队的对话搬回自己的办公室。</h2>
+        <p>下午装好 Mac mini，下班前团队就能开始聊天。</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">在 GitHub 上开始</a></li>
+          <li><a class="btn btn-line" href="/zh/pricing/">查看价格</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="/zh/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+          <p>一台 Mac mini 就能运行的自托管 Slack 替代品：即时通讯、NAS、视频会议，以及真正找得到的搜索。</p>
+        </div>
+        <div class="foot-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/zh/#features">功能</a></li>
+            <li><a href="/zh/#search">搜索</a></li>
+            <li><a href="/zh/pricing/">价格</a></li>
+            <li><a href="https://github.com/HyeokjuJang/naslack#readme" rel="noopener">安装指南</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>资源</h2>
+          <ul>
+            <li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub 源代码</a></li>
+            <li><a href="https://github.com/HyeokjuJang/naslack/issues" rel="noopener">反馈问题</a></li>
+            <li><a href="/support/" hreflang="ko">支持</a> <span class="muted">（韩语）</span></li>
+            <li><a href="/privacy/" hreflang="ko">隐私政策</a> <span class="muted">（韩语）</span></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>语言</h2>
+          <ul>
+            <li><a href="/" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 NASlack</p>
+        <p><a href="https://github.com/HyeokjuJang/naslack/blob/main/LICENSE" rel="noopener">以 PolyForm Shield 1.0.0 公开源代码</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

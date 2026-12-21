@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f1a3d" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>NASlack</title>
+    <!-- 앱 창 배경(#1f1a3d)과 같은 색으로 시작해 첫 화면이 그려질 때까지 흰 화면이 번쩍이지 않게 한다 -->
+    <style>
+      html { background: #1f1a3d; }
+      #boot { position: fixed; inset: 0; background: #1f1a3d; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot"></div></div>
+    <script type="module" src="/src/shell/main.tsx"></script>
+  </body>
+</html>

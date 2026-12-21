@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS 앱 번들의 Info.plist 에 합쳐진다 (iOS 는 gen/apple 의 Info.plist 를 따로 고친다: README) -->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>화상회의와 영상 메시지에 카메라를 사용합니다.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>화상회의와 음성 메시지에 마이크를 사용합니다.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>회사 안의 NASlack 서버에 연결합니다.</string>
+  <!-- 사내망의 http 주소(사설 IP · .local)만 허용한다. 모든 http 를 여는 NSAllowsArbitraryLoads 는 쓰지 않는다. -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>dev.spade6.naslack</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>naslack</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

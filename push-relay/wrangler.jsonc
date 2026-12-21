@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naslack-push",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  "vars": {
+    // 라이선스 검증용 공개키 (raw 32바이트, base64). update-server/wrangler.jsonc 와 같아야 한다
+    "LICENSE_PUBLIC_KEY": "+qmJlIhaGIlLPoRGXtaxlA1h5nT8ZWhNKOH2ekaegU4=",
+    // 취소한 라이선스 id (쉼표로 구분). update-server 와 같이 고친다
+    "REVOKED": "",
+    // 앱 번들 id (APNs apns-topic)
+    "APNS_TOPIC": "dev.spade6.naslack"
+    // 테스트 전용 (배포 설정에는 넣지 않는다): "TEST_UPSTREAM": "http://127.0.0.1:9999"
+    //   APNs/FCM/OAuth 를 이 주소로 보낸다. README 의 "로컬 시험" 참고
+  },
+  // 비밀값 (wrangler secret put): APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID, FCM_SERVICE_ACCOUNT
+  //   앱 안 결제: APPLE_IAP_KEY_P8, APPLE_IAP_KEY_ID, APPLE_IAP_ISSUER_ID, (선택) PLAY_SERVICE_ACCOUNT, NOTIFY_SECRET
+  "kv_namespaces": [
+    {
+      // 이용권 push:<licenseId> → { "until": ms, "seats": n|null }
+      // KV 이름: naslack-push-entitlements (2026-12-03 생성)
+      "binding": "ENTITLEMENTS",
+      "id": "a28ef2ea012d466d90391559a03c0005"
+    }
+  ],
+  // 공식 앱 푸시 구독 (앱 안 결제 → 활성화 코드, 월 사용량). README "앱 안 결제" 참고
+  //   npx wrangler d1 create naslack-billing   → 나온 database_id 를 아래에 넣고
+  //   npx wrangler d1 migrations apply naslack-billing --remote
+  "d1_databases": [{ "binding": "BILLING", "database_name": "naslack-billing", "database_id": "fc62846e-6a5f-46ee-93f5-b1f21e9c193b", "migrations_dir": "migrations" }],
+  // 라이선스·코드별 속도 제한 (요청 기준 분당 600), 코드 발급은 IP 별 분당 10. namespace_id 는 계정 안에서 겹치지 않는 아무 숫자
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "4601", "simple": { "limit": 600, "period": 60 } },
+    { "name": "CLAIM_LIMITER", "namespace_id": "4602", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,91 @@
+    <section class="hero hero-small">
+      <div class="wrap narrow">
+        <h1>지원 · 문의</h1>
+        <p>자주 묻는 질문과 연락처입니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow prose">
+        <div class="note">
+          <p><strong>회사에서 쓰는 NASlack에 관한 문제</strong>(계정, 비밀번호, 서버 주소, 서버가 열리지 않음)는 먼저 회사 관리자에게 문의해 주세요. 서버와 계정은 회사가 직접 운영합니다.</p>
+        </div>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+        <details>
+          <summary>서버 주소가 무엇인가요? 어디서 받나요?</summary>
+          <div>
+            <p>회사에 설치된 NASlack 서버의 주소입니다(예: <code>회사이름.ts.net</code> 또는 <code>192.168.0.10</code>). 회사 관리자에게 주소나 초대 링크를 받으세요. 계정도 회사 관리자가 만들어 줍니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>회사에 서버가 없는데 앱만 쓸 수 있나요?</summary>
+          <div>
+            <p>NASlack 앱은 회사에 설치된 서버에 연결해서 씁니다. 서버가 없다면 앱 첫 화면의 <strong>데모 둘러보기</strong>로 화면을 살펴볼 수 있고, 서버를 설치하려면 <a href="/start/">설치 방법</a>을 참고해 주세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>“주소를 찾을 수 없습니다”라고 나옵니다</summary>
+          <div>
+            <p>주소의 철자를 확인해 주세요. 주소는 회사 관리자에게 받은 그대로 입력합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>“응답이 없습니다”라고 나옵니다</summary>
+          <div>
+            <p>사내 Wi-Fi나 Tailscale에 연결되어 있는지 확인해 주세요. 회사 서버가 사무실 안에서만 열려 있다면 사무실 밖에서는 연결되지 않습니다. 계속 안 되면 회사 관리자에게 서버가 켜져 있는지 물어보세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>“이 서버의 인증서를 기기가 신뢰하지 않습니다”라고 나옵니다</summary>
+          <div>
+            <p>서버가 자체 서명 인증서를 쓰고 있는 경우입니다. 폰 앱에서는 연결할 수 없으므로, 회사 관리자가 신뢰되는 인증서를 준비해야 합니다. 관리자에게 <a href="/start/#https">HTTPS 인증서 안내</a>를 전달해 주세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>“이 주소는 암호화되지 않습니다”라고 나옵니다</summary>
+          <div>
+            <p>사내 HTTP 주소로 연결할 때 나오는 안내입니다. <strong>그래도 연결</strong>을 누르면 쓸 수 있지만, 회의와 음성 메시지는 HTTPS에서만 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>앱을 닫아 두면 알림이 오나요?</summary>
+          <div>
+            <p>브라우저에서 설치한 웹앱(PWA)은 무료 웹 푸시로 앱을 닫아도 알림을 받습니다. 회사 서버가 직접 보냅니다.</p>
+            <p>공식 아이폰 · 안드로이드 앱이 닫혀 있을 때 받는 알림은 <strong>공식 앱 알림</strong> 구독이 켜진 서버에서 옵니다. 구독은 앱 안에서 하고, 받은 활성화 코드를 <strong>관리 → 앱 알림</strong>에 넣으면 됩니다. 자세한 내용은 <a href="/pricing/">가격 · 앱 알림</a>을 보세요.</p>
+            <p>맥 · 윈도우 앱은 앱이 켜져 있는 동안(창을 닫거나 최소화해도) 알림을 받습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>폰에서 회의 중에 화면을 끄면 어떻게 되나요?</summary>
+          <div>
+            <p>아이폰에서는 회의 중 화면을 끄거나 다른 앱으로 가면 마이크가 끊깁니다. 회의 중에는 화면 꺼짐을 막고 안내를 띄웁니다. 폰에서는 화면 공유를 할 수 없고, 다른 사람이 공유한 화면을 보는 것은 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>비밀번호를 잊었어요 · 계정을 지우고 싶어요</summary>
+          <div>
+            <p>계정은 회사 서버에 있고 회사 관리자가 관리합니다. 비밀번호 재설정은 회사 관리자에게 요청해 주세요. 계정 삭제는 앱의 <strong>더보기 → 프로필 · 상태 → 계정 삭제</strong>에서 직접 할 수 있습니다(<a href="/delete-account/">자세히</a>). 배포자는 계정 정보를 갖고 있지 않습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>라이선스는 어떻게 되나요?</summary>
+          <div>
+            <p>NASlack의 소스 코드는 <a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a>에 <strong>PolyForm Shield 1.0.0</strong> 라이선스로 공개되어 있습니다. 개인과 회사 모두 무료로 설치 · 수정해서 쓸 수 있고, 회사 업무에 쓰는 것도 됩니다.</p>
+            <p>NASlack이나 그 수정본을 판매하거나, NASlack과 경쟁하는 제품 · 서비스로 제공하는 것은 허용되지 않습니다. 유료로 파는 것은 공식 앱 알림뿐입니다.</p>
+          </div>
+        </details>
+
+        <h2 id="contact">문의</h2>
+        <p>앱과 설치, 결제에 관한 문의는 아래 주소로 보내 주세요. 버그 제보와 기능 제안은 <a href="https://github.com/HyeokjuJang/naslack/issues" rel="noopener">GitHub Issues</a>에 남겨 주시면 더 빨리 볼 수 있습니다.</p>
+        <p><a class="btn btn-primary" href="mailto:dobby@spade6.dev">dobby@spade6.dev</a></p>
+        <p class="muted small">문의하실 때 메시지 내용이나 비밀번호 같은 회사 내부 정보는 적지 않으셔도 됩니다. 쓰는 기기와 앱 화면에 나온 안내 문구를 알려 주시면 도움이 됩니다.</p>
+
+        <h2 id="more">더 보기</h2>
+        <ul>
+          <li><a href="/start/">설치 방법</a> · <a href="/start/#https">HTTPS 인증서 안내</a></li>
+          <li><a href="/pricing/">가격 · 앱 알림</a></li>
+          <li><a href="/privacy/">개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </section>

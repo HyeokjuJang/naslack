@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.naslack_app" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 첫 화면이 그려지기 전과 상태 막대 · 내비게이션 막대 뒤에 보이는 색 (웹 화면의 배경과 같다) -->
+        <item name="android:windowBackground">@color/naslack_background</item>
+    </style>
+</resources>

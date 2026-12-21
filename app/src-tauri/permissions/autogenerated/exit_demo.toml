@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-exit-demo"
+description = "Enables the exit_demo command without any pre-configured scope."
+commands.allow = ["exit_demo"]
+
+[[permission]]
+identifier = "deny-exit-demo"
+description = "Denies the exit_demo command without any pre-configured scope."
+commands.deny = ["exit_demo"]

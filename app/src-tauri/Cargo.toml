@@ -1,0 +1,56 @@
+[package]
+name = "naslack-app"
+version = "1.0.0"
+description = "NASlack 앱"
+edition = "2021"
+publish = false
+
+[lib]
+name = "naslack_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-store = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-deep-link = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+tokio = { version = "1", features = ["time"] }
+# TLS: rustls + 기기(OS)의 인증서 검증기. 검증을 끄는 옵션은 어디에도 쓰지 않는다.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+# Android 는 OS 검증기에 Kotlin 쪽 초기화가 필요해, 대신 내장 공인 루트(webpki-roots)로 검증한다
+[target.'cfg(target_os = "android")'.dependencies]
+webpki-roots = "1"
+# 뒤로 가기 기록 정리 (src/lib.rs `android_trim_history`). wry 가 쓰는 것과 같은 판이어야 한다.
+jni = "0.21"
+
+# iOS: 앱을 켠 링크를 읽는다 (src/ios_launch.rs). tao · wry 가 이미 쓰는 것과 같은 판이다.
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.6"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tauri-plugin-window-state = "2"
+
+[features]
+# 자동 점검용 창구(src/selftest.rs). 배포 빌드에는 켜지 않는다.
+selftest = []
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros", "time"] }
+rcgen = "0.14"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

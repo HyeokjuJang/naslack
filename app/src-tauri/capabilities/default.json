@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "앱에 내장된 화면(web/dist-app)에만 주는 권한. remote 항목이 없으므로 어떤 원격 origin 에도 적용되지 않는다. 서버 화면의 권한(bridge)은 연결한 origin 에만 실행 중에 준다.",
+  "local": true,
+  "windows": ["main"],
+  "permissions": ["local-shell"]
+}

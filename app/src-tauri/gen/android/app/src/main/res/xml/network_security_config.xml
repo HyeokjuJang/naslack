@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 사내망의 http 서버(사설 IP · .local)에 연결할 수 있게 평문을 허용한다.
+     Android 는 주소 범위별로 나눌 수 없어 여기서는 전체를 허용하고, 앱이 연결 전에 사설 주소인지 확인한다 (src/probe.rs).
+     인증서는 기기에 기본으로 들어 있는 것만 믿는다 (사용자가 따로 설치한 인증서는 믿지 않는다). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

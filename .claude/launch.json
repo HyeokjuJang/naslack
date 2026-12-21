@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "server",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd server && NASLACK_DATA=${NASLACK_DATA:-../data} npx tsx watch --clear-screen=false src/index.ts"],
+      "port": 8787
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd web && npx vite --port 5173"],
+      "port": 5173
+    },
+    {
+      "name": "app-shell",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd web && npx vite -c vite.app.config.ts --port 5174"],
+      "port": 5174
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd site && npx wrangler dev --port 8788"],
+      "port": 8788
+    }
+  ]
+}

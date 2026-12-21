@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NASlack",
+  "version": "1.0.0",
+  "identifier": "dev.spade6.naslack",
+  "build": {
+    "frontendDist": "../../web/dist-app",
+    "devUrl": "http://localhost:5174",
+    "beforeDevCommand": { "script": "pnpm dev:app", "cwd": "../../web", "wait": false },
+    "beforeBuildCommand": { "script": "pnpm build:app", "cwd": "../../web" }
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost blob: data:; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; frame-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "capabilities": ["default"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis"],
+    "category": "Business",
+    "shortDescription": "회사 서버에 연결하는 메신저 · 드라이브 · 화상회의",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "entitlements": "Entitlements.plist"
+    },
+    "iOS": {
+      "minimumSystemVersion": "15.0"
+    },
+    "android": {
+      "minSdkVersion": 26
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": { "schemes": ["naslack"] },
+      "mobile": [{ "scheme": ["naslack"], "appLink": false }]
+    }
+  }
+}

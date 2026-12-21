@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NASlack · 우리 회사 맥미니에 설치하는 슬랙 대안</title>
+  <meta name="description" content="NASlack은 맥미니 한 대를 회사 메신저 · NAS · 화상회의로 만들고, 사진 · 녹음 · 영상 · 문서 속까지 찾아 주는 검색을 더합니다. 무료이고 소스가 공개되어 있으며, 데이터는 회사 디스크에 남습니다.">
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d1c" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASlack">
+  <meta property="og:title" content="NASlack · 우리 회사 맥미니에 설치하는 슬랙 대안">
+  <meta property="og:description" content="NASlack은 맥미니 한 대를 회사 메신저 · NAS · 화상회의로 만들고, 사진 · 녹음 · 영상 · 문서 속까지 찾아 주는 검색을 더합니다. 무료이고 소스가 공개되어 있으며, 데이터는 회사 디스크에 남습니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://naslack.spade6.dev/">
+  <link rel="canonical" href="https://naslack.spade6.dev/">
+  <link rel="alternate" hreflang="ko" href="https://naslack.spade6.dev/">
+  <link rel="alternate" hreflang="en" href="https://naslack.spade6.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://naslack.spade6.dev/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://naslack.spade6.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://naslack.spade6.dev/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+      <nav class="nav-main" aria-label="사이트 메뉴"><a href="/#features">기능</a><a href="/#search">검색</a><a href="/pricing/">가격</a><a href="/start/">설치 방법</a><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></nav>
+      <div class="header-actions">
+        <details class="pop lang" data-pop>
+          <summary aria-label="언어: 한국어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg><span class="lang-name">한국어</span></summary>
+          <ul class="pop-panel"><li><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
+        </details>
+        <a class="btn btn-primary btn-sm" href="/start/">시작하기</a>
+        <details class="pop menu" data-pop>
+          <summary aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="pop-panel menu-panel">
+            <ul class="pop-list"><li><a href="/#features">기능</a></li><li><a href="/#search">검색</a></li><li><a href="/pricing/">가격</a></li><li><a href="/start/">설치 방법</a></li><li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub</a></li></ul>
+            <a class="btn btn-primary" href="/start/">시작하기</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero center">
+      <div class="wrap">
+        <a class="pill" href="/pricing/"><b>NEW</b>아이폰 · 안드로이드 공식 앱 알림 →</a>
+        <h1>NAS + 슬랙 + 똑똑한 검색.<br>맥미니 한 대로.</h1>
+        <p class="sub">팀 메신저와 파일 드라이브(NAS), 화상회의를 사무실 맥미니 한 대에. 검색은 메시지뿐 아니라 PDF · 파워포인트 · 사진 속 글자 · 영상 · 회의에서 한 말까지 찾습니다.</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="/start/">시작하기</a></li>
+          <li><a class="btn btn-line" href="/pricing/">가격 보기</a></li>
+        </ul>
+        <p class="hero-note"><span>인원 제한 없이 무료</span><span>사용자당 과금 없음</span><span>GitHub에 소스 공개</span></p>
+
+        <figure class="hero-video">
+          <video poster="/media/poster-ko.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="NASlack 1분 소개 영상">
+            <source src="/media/naslack-ko.webm" type="video/webm">
+            <source src="/media/naslack-ko.mp4" type="video/mp4">
+          </video>
+          <figcaption>느린 영상 · 안 되는 검색 · 오래 걸리는 파일 → NAS · 바로 재생 · 파일 속 검색 · 회의 받아쓰기</figcaption>
+        </figure>
+
+        <ul class="strip"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg>메신저</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg>드라이브 · NAS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>화상회의</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>영상 스트리밍</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>멀티모달 검색</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>캘린더 · 프로젝트</li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="inside-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">파일 속까지</p>
+          <h2 id="inside-h">검색창 하나로, 파일 속까지.</h2>
+          <p class="lead">“예산 회의 금요일로 바뀐 거”라고 치면 화이트보드 사진, 슬라이드, PDF, 영상 장면, 회의에서 한 말이 한 번에 나옵니다.</p>
+        </div>
+        <div class="inside">
+          <figure class="wb">
+            <div class="wb-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>예산 회의 금요일로 바뀐 거</span></div>
+            <div class="wb-img"><img src="/media/whiteboard.webp" width="1400" height="1050" loading="lazy" alt="3분기 출시 계획이 적힌 사무실 화이트보드 사진. “예산 회의 → 금요일 10시” 줄이 검색 결과로 표시되어 있다."><span class="wb-box" aria-hidden="true"></span></div>
+            <figcaption>사진 속 글자 인식 → “예산 회의 → 금요일 10시”</figcaption>
+          </figure>
+          <ul class="inside-list">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 12h9"/></svg></span><span><span class="tag">파워포인트 · 슬라이드 4</span><b>3분기 계획.pptx</b><span class="q">“예산 검토 회의: 금요일 오전 10시”</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg></span><span><span class="tag">PDF · 3쪽</span><b>2027 예산안.pdf</b><span class="q">“검토 회의를 금요일로 변경”</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg></span><span><span class="tag">영상 · 03:15</span><b>현장 점검.mp4</b><span class="q">그 말을 한 장면부터 재생</span></span></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span><span class="tag">회의 녹화 · 12:41</span><b>주간 회의</b><span class="q">지우: “예산 회의는 금요일 10시로”</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">왜 슬랙이 아니라</p>
+          <h2 id="why-h">클라우드 메신저는 남의 서버에 맞춰 만들어졌습니다.</h2>
+          <p class="lead">NASlack은 우리 사무실에 있는 기계에 맞춰 만들었습니다. 그래서 할 수 있는 일이 달라집니다.</p>
+        </div>
+        <div class="compare">
+        <div class="cmp">
+          <h3>영상</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>큰 영상은 멀리 있는 클라우드에서 내려받거나 버퍼링을 기다려야 합니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>올린 영상을 맥의 하드웨어 인코더가 HLS 멀티 비트레이트로 바꿔 둡니다. 사무실 네트워크에서 바로 재생됩니다.</p></div>
+        </div>
+        <div class="cmp">
+          <h3>파일</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>큰 파일은 인터넷을 거쳐 내려받느라 한참 걸립니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>파일이 사무실 NAS에 있어 사내망 속도로 바로 엽니다. 맥 · 윈도우에서 SMB로 바로 열 수도 있습니다.</p></div>
+        </div>
+        <div class="cmp">
+          <h3>검색</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>메시지에 쓴 단어만 찾습니다. 녹음에서 한 말, 화이트보드 사진 속 글씨, 영상에 나온 장면은 검색되지 않습니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>메시지 · 사진 · 스캔 · 녹음 · 영상 · PDF · 오피스 · 한글(HWP) 파일 속을 의미로 찾습니다. 결과를 누르면 그 쪽, 그 순간으로 갑니다.</p></div>
+        </div>
+        <div class="cmp">
+          <h3>회의</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>회의는 다른 앱에서 하고, 녹화는 여기저기 흩어집니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>화상회의도 NASlack에서 합니다. 녹화와 화자별 받아쓰기가 저장되고, 한 말이 그대로 검색됩니다.</p></div>
+        </div>
+        <div class="cmp">
+          <h3>기록과 비용</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>무료 요금제는 오래된 기록을 가립니다. 유료 요금제는 사람 수만큼 매달 냅니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>모든 기능이 인원 제한 없이 무료입니다. 처음부터 모든 기록이 검색됩니다.</p></div>
+        </div>
+        <div class="cmp">
+          <h3>데이터 위치</h3>
+          <div class="cmp-col cmp-them"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>흔한 클라우드 메신저</div><p>남의 서버에 있고, 저장 공간도 빌려 씁니다.</p></div>
+          <div class="cmp-col cmp-us"><div class="cmp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>NASlack</div><p>회사가 가진 디스크에 있습니다. 같은 맥미니가 사무실 NAS가 되고, RAID와 S3 호환 API도 됩니다.</p></div>
+        </div>
+        </div>
+        <p class="footnote">비교는 일반적인 클라우드 팀 메신저 요금제의 흔한 제약을 설명한 것입니다. Slack은 해당 회사의 상표이며 NASlack과 관계가 없습니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="search" aria-labelledby="search-h">
+      <div class="wrap split2">
+        <div>
+          <p class="eyebrow">검색</p>
+          <h2 id="search-h">파일 속까지 들여다보는 검색.</h2>
+          <p class="lead">“3분기 계획 적은 화이트보드 사진”, “이사 얘기 언제 했지” 처럼 물어보세요. NASlack은 글을 읽고, 사진을 보고, 녹음을 듣습니다. 모두 맥미니 안에서 합니다.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>단어가 아니라 의미로.</b> <b>EmbeddingGemma 2</b> 벡터 검색과 <b>SQLite FTS5 trigram</b> 키워드 검색을 섞습니다. 두 글자 한글 단어도 잡습니다.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>사진과 스캔.</b> 이미지 임베딩과 <b>macOS Vision</b> 글자 인식으로 영수증 · 화면 캡처 · 화이트보드 · 스캔 PDF를 읽습니다.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>녹음과 회의.</b> <b>whisper.cpp</b>가 시간이 붙은 받아쓰기를 만듭니다. 한 말을 검색하고 그 초로 바로 갑니다.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>영상.</b> 키프레임과 소리를 함께 색인해서, 결과를 누르면 맞는 장면부터 재생합니다.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>권한은 그대로.</b> 내가 열 수 있는 채널 · 드라이브 · 회의 · 프로젝트의 결과만 보입니다.</span></li>
+          </ul>
+          <ul class="chips"><li>in:#채널</li><li>from:@사람</li><li>has:image</li><li>before:</li><li>after:</li><li>이미지로 검색</li><li>AI 답변 (RAG)</li></ul>
+        </div>
+        <div class="pipeline" role="img" aria-label="맥미니 안의 Ollama: EmbeddingGemma 2가 모든 조각을 벡터로 바꿉니다. 맥미니 밖으로 나가는 것은 없습니다.">
+          <ul class="pipe-row" aria-hidden="true"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></svg>문서</b>PDF · 워드 · 파워포인트 · 엑셀 · 한글</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>이미지</b>HEIC/JPEG + Vision 글자 인식</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>음성</b>whisper.cpp 받아쓰기</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>영상</b>키프레임 + 소리</li></ul>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-core" aria-hidden="true">
+            <b>맥미니 안의 Ollama</b>EmbeddingGemma 2가 모든 조각을 벡터로 바꿉니다. 맥미니 밖으로 나가는 것은 없습니다.
+            <div class="two"><span>sqlite-vec<small>벡터 KNN</small></span><span>FTS5 trigram<small>키워드</small></span></div>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></div>
+          <div class="pipe-out" aria-hidden="true"><b>검색창 하나</b> → 맞는 쪽 · 슬라이드 · 시간까지 순서대로.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features" aria-labelledby="features-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">한 대에 다 들어 있습니다</p>
+          <h2 id="features-h">여러 구독을 맥미니 한 대로 바꾸세요.</h2>
+          <p class="lead">로그인도, 검색도, 디스크도 하나입니다.</p>
+        </div>
+        <ul class="features">
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3.5V17H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3>메신저</h3><p>채널 · 스레드 · DM · 멘션 · 반응 · 고정 · 저장. 슬랙식 검색 조건도 그대로 됩니다.</p><ul><li>스레드</li><li>DM</li><li>반응</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15h4"/></svg></span><h3>드라이브 · NAS</h3><p>개인 · 팀 드라이브, 공유 링크, 휴지통. SMB로 직접 넣은 파일도 자동으로 색인합니다.</p><ul><li>SMB</li><li>S3 API</li><li>RAID</li><li>SMART</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><h3>화상회의</h3><p>맥미니가 회의 서버가 됩니다. 화면 녹화 · 음성 녹음 · 회의록만 중 골라 남기고, 화자별 받아쓰기를 만듭니다.</p><ul><li>외부인 링크</li><li>받아쓰기</li><li>회의록</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><h3>바로 재생되는 영상</h3><p>하드웨어 인코딩한 멀티 비트레이트 HLS. 다 받을 때까지 기다리지 않습니다.</p><ul><li>VideoToolbox</li><li>HLS</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>캘린더 · 프로젝트 · 근태</h3><p>ICS와 Google 캘린더 양방향 연동, 칸반 보드, 출퇴근과 휴가 신청 · 승인.</p><ul><li>ICS</li><li>Google 캘린더</li><li>칸반</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><h3>슬랙에서 옮겨오기</h3><p>슬랙 내보내기 ZIP으로 사용자 · 채널 · DM · 스레드 · 반응 · 첨부를 가져옵니다. 초대 링크로 계정을 넘겨줍니다.</p><ul><li>내보내기 ZIP</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M1.5 18h15"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg></span><h3>어디서나 앱으로</h3><p>설치형 웹앱(PWA)은 어떤 폰 · PC에서도 무료 웹 푸시를 받습니다. iOS · 안드로이드 · 데스크톱 앱도 있습니다.</p><ul><li>PWA</li><li>iOS</li><li>Android</li><li>macOS</li><li>Windows</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg></span><h3>회사 밖에서도</h3><p>사무실 안에서만 · 포트포워딩 · Cloudflare Tunnel · Tailscale 중에 고르면, 관리 화면이 무엇을 어디에 넣을지 알려 줍니다.</p><ul><li>Tailscale</li><li>Cloudflare Tunnel</li></ul></li>
+          <li class="feature"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z"/></svg></span><h3>AI는 선택</h3><p>회의록 요약과 AI 답변은 관리자가 켜면 외부 LLM을 씁니다. 검색 자체는 맥미니에서 돕니다.</p><ul><li>RAG</li><li>로컬 우선</li></ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow">동작 방식</p>
+          <h2 id="how-h">맥미니 한 대, 모두가 거기에 연결합니다.</h2>
+          <p class="lead">가입할 중앙 서비스가 없습니다. 회사마다 자기 맥미니가 서버입니다.</p>
+        </div>
+        <div class="diagram">
+          <div class="zone">
+            <p class="zone-title">사무실 안</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>데스크톱</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>노트북</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>폰</li></ul>
+          </div>
+          <div class="link"><span>사무실 네트워크</span><small>빠른 내부망, 클라우드를 거치지 않음</small></div>
+          <div class="server">
+            <div class="box" aria-hidden="true"><i></i></div>
+            <b>맥미니</b>
+            <small>NASlack 서버</small>
+            <ul><li>메시지</li><li>파일</li><li>회의</li><li>검색</li></ul>
+            <div class="disks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="link dashed"><span>선택</span><small>Tailscale · Cloudflare Tunnel · 포트포워딩</small></div>
+          <div class="zone">
+            <p class="zone-title">회사 밖</p>
+            <ul class="devices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>폰</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>노트북</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5"/></svg>외부 손님</li></ul>
+          </div>
+        </div>
+        <ol class="steps3">
+          <li><h3>설치</h3><p>맥미니에서 <code>scripts/setup-mac.sh</code>를 실행합니다. ffmpeg · Ollama · whisper.cpp와 모델을 알아서 설치합니다.</p></li>
+          <li><h3>접속</h3><p><code>pnpm start</code> 후 브라우저로 맥미니 주소를 엽니다. 처음 접속하면 회사와 관리자 계정을 만듭니다.</p></li>
+          <li><h3>초대</h3><p>초대 링크를 보내면 끝. 브라우저, 설치형 웹앱, NASlack 앱 어디서든 들어옵니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="privacy" aria-labelledby="privacy-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">개인정보</p>
+          <h2 id="privacy-h">데이터는 회사 안에 남습니다.</h2>
+        </div>
+        <ul class="trio">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 16h.01M11 16h5"/></svg><h3>회사 디스크에 저장</h3><p>메시지 · 파일 · 녹화 · 회의록이 맥미니에 저장됩니다. 디스크와 RAID도 관리 화면에서 다룹니다.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><h3>검색도 맥미니에서</h3><p>임베딩과 받아쓰기가 맥미니 안에서 돕니다. 회의록 요약에 외부 AI를 쓸지는 관리자가 정합니다.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>암호화된 앱 알림</h3><p>공식 앱 알림은 기기별 키로 종단간 암호화됩니다. 중계 서버는 암호문만 넘기고 내용 · 토큰 · 로그를 저장하지 않습니다.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="source" aria-labelledby="source-h">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <p class="eyebrow">소스 공개</p>
+            <h2 id="source-h">무료로 쓰고, 코드는 직접 확인하세요.</h2>
+            <p>전체 소스 코드가 GitHub에 <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> 라이선스로 공개되어 있습니다. 회사 업무에 쓰는 것까지 무료입니다. 유료는 공식 앱 알림 하나뿐입니다.</p>
+            <ul class="actions">
+              <li><a class="btn btn-accent" href="https://github.com/HyeokjuJang/naslack" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub에서 보기</a></li>
+              <li><a class="btn btn-ghost" href="/pricing/">가격</a></li>
+            </ul>
+          </div>
+          <div class="license-card">
+            <ul>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>회사 안에서 쓰는 것을 포함해 무료로 사용</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>고쳐 쓰고, 서버를 원하는 만큼 직접 운영</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>설치형 웹앱으로 푸시 알림도 무료</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>NASlack이나 그 수정본을 판매하거나 경쟁 제품 · 서비스로 제공</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="use" aria-labelledby="use-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="use-h">이미 회사에서 쓰고 있나요?</h2>
+        </div>
+        <div class="split">
+          <div class="panel"><h3>회사 서버 주소를 입력하세요</h3><p>앱을 열고 관리자에게 받은 <strong>서버 주소</strong>를 넣은 뒤 <strong>연결</strong>을 누릅니다. 계정은 회사 관리자가 만들어 줍니다.</p></div>
+          <div class="panel"><h3>먼저 둘러보고 싶다면 데모로</h3><p>앱 첫 화면의 <strong>데모 둘러보기</strong>를 누르세요. 기기 안의 예시 데이터로만 움직이고 어느 서버에도 연결하지 않습니다.</p></div>
+        </div>
+        <div class="hide-from-app">
+          <h3 id="apps" class="apps-h">앱 받기</h3>
+          <!-- Store badges: no links before release. Replace each <li class="badge"> with <a class="badge" href="…"> when the apps ship. -->
+          <ul class="badges">
+            <li class="badge"><b>App Store</b><small>iPhone · iPad · 준비 중</small></li>
+            <li class="badge"><b>Google Play</b><small>Android · 준비 중</small></li>
+            <li class="badge"><b>macOS</b><small>준비 중</small></li>
+            <li class="badge"><b>Windows</b><small>준비 중</small></li>
+          </ul>
+          <p class="muted small">앱이 나오기 전에도 브라우저로 회사 서버 주소를 열어 그대로 쓸 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="faq">
+          <h2 id="faq-h" class="center">자주 묻는 질문</h2>
+          <details class="qa"><summary>정말 무료인가요?</summary><div><p>네. 모든 기능을 인원 제한 없이 무료로 씁니다. 유료는 공식 앱 알림 하나입니다. 공식 아이폰 · 안드로이드 앱으로 저희 중계 서버를 거쳐 보내는 알림이고, 웹 · PWA 푸시는 무료입니다.</p></div></details>
+          <details class="qa"><summary>어떤 장비가 필요한가요?</summary><div><p>사무실에 켜 둘 맥미니 한 대와 Homebrew면 됩니다. 유선 연결을 권장하고, 저장 공간이 더 필요하면 외장 디스크를 붙여 RAID로 묶을 수 있습니다.</p></div></details>
+          <details class="qa"><summary>슬랙에서 옮겨올 수 있나요?</summary><div><p>네. 슬랙 내보내기 ZIP을 올리면 사용자 · 채널 · DM · 스레드 · 반응 · 첨부를 가져옵니다. 초대 링크로 각자 자기 계정을 넘겨받습니다.</p></div></details>
+          <details class="qa"><summary>검색하려고 파일을 외부 AI에 보내나요?</summary><div><p>아니요. 임베딩(Ollama의 EmbeddingGemma 2), 글자 인식(macOS Vision), 받아쓰기(whisper.cpp)가 모두 맥미니에서 돕니다. 외부 LLM은 회의록 요약이나 AI 답변에만, 관리자가 켰을 때만 씁니다.</p></div></details>
+          <details class="qa"><summary>회사 밖에서도 쓸 수 있나요?</summary><div><p>네. 사무실 안에서만 · 포트포워딩 · Cloudflare Tunnel · Tailscale 중에 고릅니다. 폰에서 쓰려면 기기가 신뢰하는 HTTPS 인증서가 필요한데, Tailscale을 쓰면 무료로 받을 수 있습니다.</p></div></details>
+          <details class="qa"><summary>오픈소스인가요?</summary><div><p>소스 공개(source-available) 프로그램입니다. PolyForm Shield 1.0.0으로 코드가 공개되어 있어 회사 업무를 포함해 무료로 쓰고 고치고 직접 운영할 수 있습니다. 판매하거나 경쟁 서비스로 제공하는 것은 허용되지 않습니다.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta alt section" aria-labelledby="cta-h">
+      <div class="wrap">
+        <h2 id="cta-h">우리 팀 대화를 우리 사무실로.</h2>
+        <p>오후에 맥미니를 설치하면, 퇴근 전에 팀이 대화를 시작할 수 있습니다.</p>
+        <ul class="actions">
+          <li><a class="btn btn-primary" href="/start/">설치 방법 보기</a></li>
+          <li><a class="btn btn-line" href="/pricing/">가격 보기</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path fill="#fff" d="M8 10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.4 3.7a.6.6 0 0 1-1-.5V20A3 3 0 0 1 8 17z"/></svg><span>NASlack</span></a>
+          <p>맥미니 한 대로 돌리는 슬랙 대안. 메신저 · NAS · 화상회의 · 제대로 찾아 주는 검색.</p>
+        </div>
+        <div class="foot-col">
+          <h2>제품</h2>
+          <ul>
+            <li><a href="/#features">기능</a></li>
+            <li><a href="/#search">검색</a></li>
+            <li><a href="/pricing/">가격</a></li>
+            <li><a href="/start/">설치 방법</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>자료</h2>
+          <ul>
+            <li><a href="https://github.com/HyeokjuJang/naslack" rel="noopener">GitHub 소스 코드</a></li>
+            <li><a href="https://github.com/HyeokjuJang/naslack/issues" rel="noopener">버그 · 제안 남기기</a></li>
+            <li><a href="/support/" hreflang="ko">지원 · 문의</a></li>
+            <li><a href="/privacy/" hreflang="ko">개인정보 처리방침</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2>언어</h2>
+          <ul>
+            <li><a href="/" lang="ko" hreflang="ko">한국어</a></li>
+            <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+            <li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 NASlack</p>
+        <p><a href="https://github.com/HyeokjuJang/naslack/blob/main/LICENSE" rel="noopener">PolyForm Shield 1.0.0 라이선스로 소스 공개</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "naslack-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NASlack 앱 (Tauri 2): macOS · Windows · iPhone · iPad · Android",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug --bundles app",
+    "ios:dev": "tauri ios dev",
+    "ios:build": "tauri ios build",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build",
+    "icons": "tauri icon ../web/public/icon-512.png",
+    "test": "cd src-tauri && cargo test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6"
+  }
+}

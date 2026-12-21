@@ -1,0 +1,13 @@
+{
+  // NASlack 안내 사이트: 정적 파일만 있는 Worker (스크립트 없음). 업데이트 서버(naslack-updates)와 따로 둔다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naslack-site",
+  "compatibility_date": "2026-11-25",
+  // spade6.dev 영역이 같은 Cloudflare 계정에 있어야 한다. 배포하면 DNS 레코드와 인증서를 Cloudflare 가 만든다.
+  "routes": [{ "pattern": "naslack.spade6.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

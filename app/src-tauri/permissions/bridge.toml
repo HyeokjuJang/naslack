@@ -1,0 +1,32 @@
+# 연결된 서버의 화면(원격 origin)이 부를 수 있는 명령. 이 일곱 개가 전부다.
+# 이 권한은 capabilities/ 에 적지 않고, 사용자가 연결한 origin 에만 실행 중에 준다 (src/servers.rs `Shell::attach`).
+# 저장소 · 파일 · 셸에 닿는 명령은 하나도 없다.
+[[permission]]
+identifier = "bridge"
+description = "연결된 서버 화면이 부를 수 있는 명령: 알림, 배지, 시스템 브라우저로 열기, 회의 창, 서버 바꾸기."
+commands.allow = [
+  "app_ready",
+  "app_info",
+  "notify",
+  "set_badge",
+  "open_external",
+  "open_window",
+  "switch_server",
+]
+
+# 앱에 내장된 화면(첫 화면 · 서버 목록 · 데모)만 부를 수 있는 명령.
+[[permission]]
+identifier = "local-shell"
+description = "앱 내장 화면 전용: 서버 목록과 상태, 연결 확인, 연결, 데모 켜기/끄기."
+commands.allow = [
+  "shell_state",
+  "servers_list",
+  "server_remove",
+  "probe_server",
+  "connect",
+  "enter_demo",
+  "exit_demo",
+  "app_info",
+  "open_external",
+  "switch_server",
+]

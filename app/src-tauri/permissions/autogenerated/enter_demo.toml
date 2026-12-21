@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-enter-demo"
+description = "Enables the enter_demo command without any pre-configured scope."
+commands.allow = ["enter_demo"]
+
+[[permission]]
+identifier = "deny-enter-demo"
+description = "Denies the enter_demo command without any pre-configured scope."
+commands.deny = ["enter_demo"]

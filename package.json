@@ -1,0 +1,13 @@
+{
+  "name": "naslack",
+  "private": true,
+  "version": "0.2.26",
+  "description": "Mac mini NAS + 멀티모달 벡터 검색 + 사내 메신저/화상회의 올인원",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm --filter web build && pnpm --filter server build",
+    "start": "pnpm --filter server start",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@10.34.4"
+}
