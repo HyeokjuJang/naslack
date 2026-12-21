@@ -110,7 +110,14 @@ TLS_CERT=cert.pem TLS_KEY=key.pem HTTPS_PORT=443 pnpm start  # mkcert / Tailscal
 
 ## 价格
 
-所有功能免费，不限用户数。唯一的付费项目是 **官方应用推送**：通过 NASlack 推送中转服务器，把通知推送到官方 NASlack iOS/Android 应用。Apple 和 Google 只接受应用发布者发出的推送，所以必须经过这个中转服务器。
+NASlack 的所有功能和官方应用都免费，不限用户数。只有 **官方 iOS/Android 应用的推送通知** 需要订阅。
+
+| 在手机上使用 | 使用 | 推送通知 |
+|---|---|---|
+| 网页应用（PWA，从浏览器安装） | 免费 | **免费，不限量** |
+| 官方 iOS / Android 应用 | 免费 | **需要订阅**（Team 或 Business） |
+
+不订阅也可以在官方应用中正常使用聊天、网盘、搜索等功能，打开应用时新消息会实时显示。应用关闭时的通知，Apple 和 Google 只接受应用发布者发出的，因此要经过 NASlack 推送中转服务器。订阅费用就是这项服务的费用。
 
 | | 免费 | Team | Business |
 |---|---|---|---|

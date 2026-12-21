@@ -166,7 +166,7 @@ export default {
     open: {
       eyebrow: 'ソース公開',
       h: '無料で使えて、コードも読める。',
-      p: 'ソースコード全体を GitHub で <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> ライセンスで公開しています。社内業務での利用も無料。有料なのは公式アプリ通知だけです。',
+      p: 'ソースコード全体を GitHub で <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> ライセンスで公開しています。社内業務での利用も無料。公式アプリも無料で、サブスクリプションが必要なのはアプリの通知だけです。',
       cta: 'GitHub で見る',
       yes: ['社内利用を含めて無料で使える', '改変して、サーバーを好きなだけセルフホスト', 'インストール型の Web アプリでプッシュも無料'],
       no: ['NASlack やその改変版を販売したり、競合する製品・サービスとして提供すること'],
@@ -186,7 +186,7 @@ export default {
     faq: {
       h: 'よくある質問',
       items: [
-        ['本当に無料ですか？', 'はい。すべての機能を人数無制限で無料で使えます。有料オプションは公式アプリ通知だけです。公式 iPhone・Android アプリへ私たちの中継サーバー経由で届ける通知で、Web・PWA プッシュは無料です。'],
+        ['本当に無料ですか？', 'はい。すべての機能を人数無制限で無料で使えます。公式 iPhone・Android アプリの利用も無料で、そのアプリでプッシュ通知を受け取るときだけ購読が必要です。Web アプリ（PWA）の通知は無料です。'],
         ['どんな機材が必要ですか？', 'オフィスで常時起動しておく Mac mini 1台と Homebrew。有線接続をおすすめします。容量が必要なら外付けディスクを足して RAID を組めます。'],
         ['Slack から移行できますか？', 'はい。Slack のエクスポート ZIP をアップロードすると、ユーザー・チャンネル・DM・スレッド・リアクション・添付を取り込みます。招待リンクで各自がアカウントを引き継ぎます。'],
         ['検索のためにファイルを外部 AI に送りますか？', 'いいえ。埋め込み（Ollama の EmbeddingGemma 2）、文字認識（macOS Vision）、文字起こし（whisper.cpp）はすべて Mac mini で動きます。外部 LLM は議事録や AI 回答のみ、管理者が有効にした場合だけ使います。'],
@@ -208,7 +208,7 @@ export default {
     description: 'NASlack は人数無制限で無料。有料なのは iPhone・Android の公式アプリ通知だけ：Team 月 $3.99 または年 $29.99、Business 月 $9.99 または年 $89.99。',
     eyebrow: '料金',
     h1: '使うのは無料。<br>公式アプリ通知だけ有料。',
-    sub: 'NASlack のすべての機能は人数無制限で無料です。公式 iPhone・Android アプリで通知を受け取りたいときだけ購読してください。',
+    sub: 'すべての機能と公式アプリは人数無制限で無料です。Web アプリ（PWA）なら通知も無料。公式 iPhone・Android アプリで通知を受け取りたいときだけ購読してください。',
     monthly: '月払い',
     yearly: '年払い',
     save: '最大37%お得',
@@ -260,7 +260,7 @@ export default {
         ],
       },
     },
-    note: '価格は米ドル表記です。App Store と Google Play では税込みの現地通貨で表示されます。月に150,000件を超えて必要な場合は<a href="/support/#contact">お問い合わせ</a>いただくか、中継サーバーをご自身で運用してください。',
+    note: '価格は米ドル表記です。App Store と Google Play では税込みの現地通貨で表示されます。月に150,000件を超えて必要な場合は<a href="/support/#contact">お問い合わせ</a>ください。',
 
     facts: {
       h: 'アプリ通知の課金のしくみ',

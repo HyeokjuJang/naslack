@@ -166,7 +166,7 @@ export default {
     open: {
       eyebrow: '源代码公开',
       h: '免费使用，代码看得见。',
-      p: '完整源代码以 <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> 许可证在 GitHub 上公开。包括公司内部使用在内都免费，唯一收费的是官方应用推送。',
+      p: '完整源代码以 <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a> 许可证在 GitHub 上公开。包括公司内部使用在内都免费，官方应用也免费，只有应用的推送通知需要订阅。',
       cta: '在 GitHub 上查看',
       yes: ['免费使用，包括在公司内部使用', '可以修改，并自行托管任意多台服务器', '使用可安装的网页应用，推送也免费'],
       no: ['出售 NASlack 或其修改版，或将其作为竞争产品或服务提供'],
@@ -186,7 +186,7 @@ export default {
     faq: {
       h: '常见问题',
       items: [
-        ['真的免费吗？', '是的。所有功能不限人数免费使用。唯一的付费选项是官方应用推送——通过我们的中继服务器发送到官方 iPhone 和 Android 应用的通知。网页和 PWA 推送是免费的。'],
+        ['真的免费吗？', '是的。所有功能不限人数免费使用。官方 iPhone 和 Android 应用也可以免费使用，只有想在应用中接收推送通知时才需要订阅。网页应用（PWA）的通知是免费的。'],
         ['需要什么硬件？', '一台在办公室常开的 Mac mini 和 Homebrew。建议使用有线网络。需要更多空间时可以接外置硬盘组 RAID。'],
         ['能从 Slack 迁移过来吗？', '可以。上传 Slack 导出的 ZIP，即可导入用户、频道、私信、话题、表情回应和附件，并通过邀请链接把账号交给本人。'],
         ['搜索会把文件发给外部 AI 吗？', '不会。向量化（Ollama 上的 EmbeddingGemma 2）、文字识别（macOS Vision）和语音转写（whisper.cpp）都在 Mac mini 上运行。外部大模型只用于会议纪要或 AI 回答，并且只有管理员开启时才会使用。'],
@@ -208,7 +208,7 @@ export default {
     description: 'NASlack 不限人数免费，只有 iPhone 和 Android 官方应用推送收费：Team 每月 $3.99 或每年 $29.99，Business 每月 $9.99 或每年 $89.99。',
     eyebrow: '价格',
     h1: '使用免费。<br>只有官方应用推送收费。',
-    sub: 'NASlack 的所有功能都不限人数免费。只有想在官方 iPhone 和 Android 应用上收到通知时才需要订阅。',
+    sub: '所有功能和官方应用都不限人数免费。网页应用（PWA）的通知也免费。只有想在官方 iPhone 和 Android 应用上收到通知时才需要订阅。',
     monthly: '按月',
     yearly: '按年',
     save: '最多省 37%',
@@ -260,7 +260,7 @@ export default {
         ],
       },
     },
-    note: '价格以美元计。App Store 和 Google Play 会以当地货币显示含税价格。每月需要超过 150,000 条？请<a href="/support/#contact">联系我们</a>，或自行运行中继服务器。',
+    note: '价格以美元计。App Store 和 Google Play 会以当地货币显示含税价格。每月需要超过 150,000 条？请<a href="/support/#contact">联系我们</a>。',
 
     facts: {
       h: '应用推送如何计费',

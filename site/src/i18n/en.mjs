@@ -166,7 +166,7 @@ export default {
     open: {
       eyebrow: 'Source-available',
       h: 'Free to use. Code you can read.',
-      p: 'The full source is on GitHub under <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a>. Run it, change it and use it at work for free. The only paid thing is official app push.',
+      p: 'The full source is on GitHub under <a href="https://polyformproject.org/licenses/shield/1.0.0/" rel="noopener">PolyForm Shield 1.0.0</a>. Run it, change it and use it at work for free. The official apps are free too; only their push notifications need a subscription.',
       cta: 'View on GitHub',
       yes: ['Use it for free, including inside your company', 'Modify it and self-host as many servers as you like', 'Get push for free with the installable web app'],
       no: ['Sell NASlack or offer it (or a fork) as a competing product or service'],
@@ -186,7 +186,7 @@ export default {
     faq: {
       h: 'Questions',
       items: [
-        ['Is NASlack really free?', 'Yes. Every feature works for any number of people at no cost. The only paid option is official app push — notifications to the official NASlack iPhone and Android apps through our push relay. Web and PWA push is free.'],
+        ['Is NASlack really free?', 'Yes. Every feature works for any number of people at no cost. The official iPhone and Android apps are free to use too; you only need a subscription to get push notifications in them. Push in the web app (PWA) is free.'],
         ['What hardware do I need?', 'A Mac mini that stays on in the office, plus Homebrew. Wired Ethernet is recommended. Add external disks for more storage or RAID.'],
         ['Can we move from Slack?', 'Yes. Upload a Slack export ZIP and NASlack imports users, channels, DMs, threads, reactions and attachments. Invite links hand each account to its owner.'],
         ['Does search send our files to an AI service?', 'No. Embeddings (EmbeddingGemma 2 via Ollama), OCR (macOS Vision) and transcription (whisper.cpp) all run on the Mac mini. External LLMs are used only for minutes or AI answers, and only if your admin turns them on.'],
@@ -208,7 +208,7 @@ export default {
     description: 'NASlack is free for any team size. Pay only for official app push on iPhone and Android: Team $3.99/month or $29.99/year, Business $9.99/month or $89.99/year.',
     eyebrow: 'Pricing',
     h1: 'Free to run.<br>Pay only for official app push.',
-    sub: 'Every NASlack feature is free for any number of people. Subscribe only if you want notifications delivered to the official iPhone and Android apps.',
+    sub: 'Every feature and the official apps are free for any number of people. Push in the web app (PWA) is free too. Subscribe only if you want notifications delivered to the official iPhone and Android apps.',
     monthly: 'Monthly',
     yearly: 'Yearly',
     save: 'save up to 37%',
@@ -260,7 +260,7 @@ export default {
         ],
       },
     },
-    note: 'Prices in US dollars. The App Store and Google Play show the price in your local currency, including any taxes. Need more than 150,000 a month? <a href="/support/#contact">Contact us</a> or run your own relay.',
+    note: 'Prices in US dollars. The App Store and Google Play show the price in your local currency, including any taxes. Need more than 150,000 a month? <a href="/support/#contact">Contact us</a>.',
 
     facts: {
       h: 'How app push billing works',

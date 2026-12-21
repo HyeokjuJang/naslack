@@ -129,7 +129,7 @@ export default function AppPushTab() {
         </ol>
         <div className="text-xs text-slate-400">
           알림 중계 서버: <span className="font-mono">{d.relayUrl}</span>
-          {d.custom ? ' (직접 지정)' : ''}. 알림 내용은 기기 키로 암호화되어 중계 서버는 읽을 수 없습니다. 직접 만든 앱과 중계 서버를 쓰면 코드가 필요 없습니다 (README 참고).
+          {d.custom ? ' (직접 지정)' : ''}. 알림 내용은 기기 키로 암호화되어 중계 서버는 읽을 수 없습니다.
         </div>
       </section>
     </div>

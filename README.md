@@ -110,7 +110,14 @@ For access from outside the office you can choose office-only, port forwarding, 
 
 ## Pricing
 
-Every feature is free, for any number of users. The only paid option is **official app push**: push notifications delivered to the official NASlack iOS/Android app through the NASlack push relay. Apple and Google only accept these pushes from the app's publisher, so they have to go through that relay.
+Every NASlack feature and the official apps are free, for any number of users. You only need a subscription for **push notifications in the official iOS/Android app**.
+
+| On your phone | Using it | Push notifications |
+|---|---|---|
+| Web app (PWA, installed from the browser) | Free | **Free, unlimited** |
+| Official iOS / Android app | Free | **Needs a subscription** (Team or Business) |
+
+Without a subscription the official app still gives you chat, drive, search and the rest, and new messages appear in real time while it is open. Notifications that arrive while the app is closed have to come from the app's publisher, because that is all Apple and Google accept, so they go through the NASlack push relay. The subscription pays for that service.
 
 | | Free | Team | Business |
 |---|---|---|---|
