@@ -4,7 +4,7 @@
 
 **Mac mini 1台で動く、セルフホスト型の Slack 代替 — メッセンジャー、NAS、ビデオ会議、そして本当に見つかる検索。**
 
-🌐 **https://naslack.spade6.dev**
+🌐 **[公式サイト](https://naslack.spade6.dev/)** · **[紹介動画](https://naslack.spade6.dev/#tour)** · **[アプリをダウンロード](https://naslack.spade6.dev/#apps)**
 
 NASlack は Mac mini 1台を、チームのメッセンジャー、ファイルドライブ(NAS)、ビデオ会議サーバー、検索エンジンに変えます。データはすべて自社のディスクに残ります。ユーザー数無制限で無料で使え、ソースコードも公開しています。
 

@@ -4,7 +4,7 @@
 
 **맥미니 한 대로 돌리는 슬랙 대안 — 메신저, NAS, 화상회의, 그리고 정말로 찾아 주는 검색.**
 
-🌐 **https://naslack.spade6.dev**
+🌐 **[공식 웹사이트](https://naslack.spade6.dev/)** · **[소개 영상](https://naslack.spade6.dev/#tour)** · **[앱 다운로드](https://naslack.spade6.dev/#apps)**
 
 NASlack 은 맥미니 한 대를 회사의 메신저, 파일 드라이브(NAS), 화상회의 서버, 검색 엔진으로 만들어 줍니다. 모든 데이터는 회사가 가진 디스크에 남습니다. 사용자 수 제한 없이 무료로 쓸 수 있고, 소스 코드도 공개되어 있습니다.
 

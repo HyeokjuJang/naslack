@@ -4,7 +4,7 @@
 
 **A self-hosted Slack alternative that runs on a Mac mini — messenger, NAS, meetings and search that actually finds things.**
 
-🌐 **https://naslack.spade6.dev**
+🌐 **[Website](https://naslack.spade6.dev/)** · **[Product tour](https://naslack.spade6.dev/#tour)** · **[Download apps](https://naslack.spade6.dev/#apps)**
 
 NASlack turns one Mac mini into your team's messenger, file drive (NAS), video meeting server and search engine. Everything stays on a disk you own. It is free to use, with unlimited users, and the source code is public.
 

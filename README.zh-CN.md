@@ -4,7 +4,7 @@
 
 **一台 Mac mini 就能运行的自托管 Slack 替代品 —— 即时通讯、NAS、视频会议，以及真正搜得到的搜索。**
 
-🌐 **https://naslack.spade6.dev**
+🌐 **[官方网站](https://naslack.spade6.dev/)** · **[产品演示](https://naslack.spade6.dev/#tour)** · **[下载应用](https://naslack.spade6.dev/#apps)**
 
 NASlack 把一台 Mac mini 变成团队的即时通讯工具、文件网盘（NAS）、视频会议服务器和搜索引擎。所有数据都留在你自己的硬盘上。不限用户数，免费使用，源代码公开。
 
